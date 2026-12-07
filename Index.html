@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lite Off</title>
+<style>
+body{margin:0;padding:8px;font-family:sans-serif;background:#f1f5f9;color:#0f172a}
+.box{max-width:480px;margin:0 auto 8px;background:#fff;border:1px solid #cbd5e1;padding:10px}
+h1,h2,h3,h4{margin:0 0 8px}
+label{display:block;font-size:14px;margin-top:8px}
+input,select,button,a.tg{width:100%;padding:10px;margin-top:6px;font-size:16px;border:1px solid #94a3b8;background:#fff;color:#0f172a}
+button,a.tg{background:#1e40af;color:#fff;border:none;font-weight:bold;text-decoration:none;display:block;text-align:center}
+button:disabled{opacity:.5}
+.g{background:#15803d}.r{background:#b91c1c}.gr{background:#475569}.am{background:#b45309}
+a.tg{background:#0284c7}
+.hide{display:none}
+.msg{background:#e2e8f0;font-size:14px}
+.row{display:flex;gap:6px}.row>*{flex:1}
+.nav{display:flex;gap:4px}.nav button{padding:8px 2px;font-size:12px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.bar button{width:auto;margin:0;padding:8px 12px;font-size:14px}
+button.a{width:auto;margin:0;padding:4px 8px;font-size:12px;background:#e2e8f0;color:#475569}
+.it{border-top:1px solid #e2e8f0;padding:6px 0;font-size:13px}
+.tag{display:inline-block;padding:1px 5px;font-size:11px;font-weight:bold;background:#fef3c7;color:#92400e}
+.ok{background:#dcfce7;color:#166534}.no{background:#fee2e2;color:#991b1b}
+.card{background:#f8fafc;border:1px solid #e2e8f0;padding:8px;margin-bottom:8px;font-size:14px}
+.wd-acc{background:#f1f5f9;border-left:3px solid #1e40af;padding:6px 8px;margin:6px 0;font-size:13px}
+</style>
+</head>
+<body>
+
+<div class="box"><div class="bar"><h1>Lite Off</h1><button type="button" class="a" onclick="togPin()">A</button></div></div>
+
+<div id="pin-box" class="box hide">
+  <h3>Admin</h3>
+  <label for="pin-in">PIN (4 chiffres)</label>
+  <input type="password" id="pin-in" maxlength="4" inputmode="numeric">
+  <div class="row">
+    <button type="button" class="g" onclick="chkPin()">Valider</button>
+    <button type="button" class="gr" onclick="togPin(false)">Annuler</button>
+  </div>
+</div>
+
+<div id="fb" class="box msg hide"></div>
+
+<div id="auth">
+  <div class="box">
+    <h2>Inscription</h2>
+    <label>Téléphone (+237, 9 chiffres)</label><input type="tel" id="rp" maxlength="9" placeholder="6XXXXXXXX">
+    <label>Code PIN (4 chiffres)</label><input type="password" id="rk" maxlength="4" placeholder="1234">
+    <label>Code parrain (4 chiffres, optionnel)</label><input type="tel" id="rr" maxlength="4" placeholder="Ex: 4829">
+    <button type="button" class="g" onclick="reg()">S'inscrire (+2 000 pts)</button>
+  </div>
+  <div class="box">
+    <h2>Connexion</h2>
+    <label>Téléphone (+237, 9 chiffres)</label><input type="tel" id="lp" maxlength="9" placeholder="6XXXXXXXX">
+    <label>Code PIN (4 chiffres)</label><input type="password" id="lk" maxlength="4" placeholder="1234">
+    <button type="button" onclick="log()">Se connecter</button>
+  </div>
+</div>
+
+<div id="user" class="hide">
+  <div id="tg-box" class="box hide">
+    <h3>Inscription réussie</h3>
+    <p>Rejoins notre discussion Telegram :</p>
+    <a class="tg" href="https://t.me/+LpcJTpfu3DoxZDBk" target="_blank" rel="noopener noreferrer">Ouvrir Telegram</a>
+  </div>
+  <div class="box">
+    <div class="bar">
+      <div>
+        <div>Compte : <strong id="up"></strong></div>
+        <div>Solde points : <strong id="ub">0</strong> pts (<span id="ur">0</span> pts / 24h)</div>
+        <div>Code parrain : <strong id="uc">----</strong></div>
+      </div>
+      <button type="button" class="gr" onclick="out()">Quitter</button>
+    </div>
+    <div class="nav" style="margin-top:8px">
+      <button type="button" onclick="sub('courses')">Cours</button>
+      <button type="button" onclick="sub('packs')">Packs</button>
+      <button type="button" onclick="sub('ref')">Parrain</button>
+      <button type="button" onclick="sub('dep')">Recharge</button>
+      <button type="button" onclick="sub('wd')">Retrait</button>
+    </div>
+  </div>
+
+  <div id="sub-courses" class="box">
+    <h3>Formations & Gain automatique</h3>
+    <div class="card">Les points de ton pack sont ajoutés automatiquement au solde toutes les 24 heures.</div>
+    <p>Module 1 : HTML & Web (3 000 pts • 400 pts / 24h)</p>
+    <button type="button" onclick="buy('HTML & Web',3000,1)">Acheter 3 000 pts</button>
+    <p>Module 2 : JavaScript (7 500 pts • 600 pts / 24h)</p>
+    <button type="button" onclick="buy('JavaScript',7500,1.5)">Acheter 7 500 pts</button>
+    <p>Module 3 : Déploiement (12 000 pts • 800 pts / 24h)</p>
+    <button type="button" onclick="buy('Déploiement',12000,2)">Acheter 12 000 pts</button>
+  </div>
+
+  <div id="sub-packs" class="box hide">
+    <h3>Mes packs de formation choisis</h3>
+    <div class="card">Gain actif : <strong id="pk-rate">0</strong> pts / 24h</div>
+    <div id="mc">Aucun pack de formation choisi pour le moment.</div>
+  </div>
+
+  <div id="sub-ref" class="box hide">
+    <h3>Parrainage (3 niveaux)</h3>
+    <div class="card">
+      <div>Ton code parrain : <strong id="uc2" style="font-size:18px">----</strong></div>
+      <button type="button" style="margin-top:8px" onclick="copyCode()">Copier mon code</button>
+    </div>
+    <div class="card">
+      <div>Niveau 1 (30%) : <strong id="l1">0</strong> filleul(s)</div>
+      <div>Niveau 2 (20%) : <strong id="l2">0</strong> filleul(s)</div>
+      <div>Niveau 3 (3%) : <strong id="l3">0</strong> filleul(s)</div>
+      <div style="margin-top:6px;border-top:1px solid #cbd5e1;padding-top:6px">
+        Total bonus parrainage : <strong id="rb">0</strong> pts
+      </div>
+    </div>
+    <h4>Filleuls directs (Niveau 1)</h4>
+    <div id="fl1" style="margin-bottom:10px;font-size:13px">Aucun filleul direct.</div>
+    <h4>Historique des bonus parrainage</h4>
+    <div id="rh">Aucun crédit de parrainage reçu.</div>
+  </div>
+
+  <div id="sub-dep" class="box hide">
+    <h3>Recharger en points</h3>
+    <label>Opérateur</label>
+    <select id="dop"><option>Orange Money (658555205)</option><option>MTN MoMo (672440467)</option></select>
+    <label>Montant (pts)</label><input type="number" id="da" placeholder="3000">
+    <label>Référence test</label><input type="text" id="dr" placeholder="TEST-01">
+    <button type="button" class="g" onclick="sendDep()">Envoyer demande</button>
+  </div>
+
+  <div id="sub-wd" class="box hide">
+    <h3>Retrait de points (min. 2 000 pts, frais 25 %, 1 pack requis)</h3>
+    <div class="card">
+      <div><strong>Étape 1 : Informations de retrait (obligatoire)</strong></div>
+      <div id="wd-status" style="margin-top:4px;font-size:13px"></div>
+      <label>Opérateur</label>
+      <select id="wop"><option>Orange Money</option><option>MTN MoMo</option></select>
+      <label>Nom complet</label><input type="text" id="wn" placeholder="Nom complet">
+      <label>Numéro (9 chiffres)</label><input type="tel" id="wa" maxlength="9" placeholder="6XXXXXXXX">
+      <button type="button" onclick="saveWd()">Enregistrer les informations de retrait</button>
+    </div>
+    <div>
+      <div><strong>Étape 2 : Demande de retrait</strong></div>
+      <label>Points à retirer (min. 2 000 pts)</label>
+      <input type="number" id="wamt" placeholder="2000" min="2000" step="100" oninput="prevWd()">
+      <div id="wprev" style="font-size:14px;margin-top:6px">Frais (25%) : 0 pts • Net : 0 pts</div>
+      <button type="button" id="btn-send-wd" class="am" onclick="sendWd()">Demander retrait de points</button>
+    </div>
+    <h4 style="margin-top:12px">Historique des retraits de points</h4>
+    <div id="ph">Aucun retrait de points.</div>
+  </div>
+</div>
+
+<div id="admin" class="box hide">
+  <div class="bar"><h2>Admin</h2><button type="button" class="gr" onclick="out()">Fermer</button></div>
+  <button type="button" class="r" onclick="resetDb()">Réinitialiser données</button>
+  <h3>Parrainages</h3>
+  <div id="ar">Aucun</div>
+  <div class="bar" style="margin-top:10px">
+    <h3 style="margin:0">Demandes</h3>
+    <button type="button" id="bf" class="gr" onclick="togFilt()">En attente uniquement</button>
+  </div>
+  <div id="aq" style="margin-top:8px">Aucune</div>
+</div>
+
+<script>
+const PIN="1911",R={1:.3,2:.2,3:.03},MIN_PTS=2000,DAY_MS=86400000;
+let db={users:{},requests:[]},cur=null,afterReg=false,onlyP=false;
+try{db=JSON.parse(localStorage.getItem('lite_off_simple_db'))||{users:{},requests:[]}}catch(_){}
+
+function save(){try{localStorage.setItem('lite_off_simple_db',JSON.stringify(db))}catch(_){}}
+const msg=t=>{const e=document.getElementById('fb');e.textContent=t;e.classList.remove('hide')};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const code=()=>{const u=new Set(Object.values(db.users).map(x=>x.code));for(let i=0;i<1000;i++){const c=String(Math.floor(Math.random()*10000)).padStart(4,'0');if(!u.has(c))return c}return String(Date.now()).slice(-4)};
+const rate=u=>!u.courses.length?0:Math.round(400*Math.max(...u.courses.map(c=>c.mult||1)));
+const hasWd=u=>!!(u&&u.wdInfo&&u.wdInfo.op&&u.wdInfo.name&&u.wdInfo.acc&&u.wdInfo.acc.length===9);
+
+function eu(p){
+  const u=db.users[p];if(!u)return null;
+  if(!u.code)u.code=code();
+  if(typeof u.bal!=='number')u.bal=(typeof u.pts==='number'?u.pts:2000);
+  u.courses=u.courses||[];u.refs=u.refs||[];u.refBonus=u.refBonus||0;
+  u.refHistory=u.refHistory||[];u.ptsHistory=u.ptsHistory||[];
+  if(!u.lastAutoPts&&u.courses.length)u.lastAutoPts=Date.now();
+  return u;
+}
+
+function applyAutoPts(p){
+  const u=eu(p);if(!u||!u.courses.length)return 0;
+  const now=Date.now();
+  if(!u.lastAutoPts){u.lastAutoPts=now;return 0}
+  const el=now-u.lastAutoPts;
+  if(el<DAY_MS)return 0;
+  const cyc=Math.floor(el/DAY_MS),gain=cyc*rate(u);
+  u.bal+=gain;u.lastAutoPts+=cyc*DAY_MS;
+  return gain;
+}
+
+function reg(){
+  const p=document.getElementById('rp').value.trim(),k=document.getElementById('rk').value.trim(),r=document.getElementById('rr').value.trim();
+  if(p.length!==9||k.length!==4)return msg("Téléphone (9 chiffres) et PIN (4 chiffres) requis.");
+  if(db.users[p])return msg("Numéro déjà inscrit.");
+  let sp=null;
+  if(r.length===4){const f=Object.values(db.users).find(x=>x.code===r&&x.phone!==p);if(f){sp=f.phone;eu(sp).refs.push(p)}}
+  db.users[p]={phone:p,pin:k,code:code(),bal:2000,lastAutoPts:null,courses:[],wdInfo:null,referredBy:sp,refs:[],refBonus:0,refHistory:[],ptsHistory:[]};
+  save();cur=p;afterReg=true;openU();msg("Compte créé (+2 000 pts).");
+}
+function log(){
+  const p=document.getElementById('lp').value.trim(),k=document.getElementById('lk').value.trim(),u=eu(p);
+  if(!u||u.pin!==k)return msg("Identifiants incorrects.");
+  cur=p;afterReg=false;
+  const g=applyAutoPts(cur);save();openU();
+  msg(g>0?"Connecté (+ "+g+" pts auto 24h).":"Connecté.");
+}
+function openU(){
+  const g=applyAutoPts(cur);save();
+  document.getElementById('pin-box').classList.add('hide');
+  document.getElementById('auth').classList.add('hide');
+  document.getElementById('admin').classList.add('hide');
+  document.getElementById('user').classList.remove('hide');
+  document.getElementById('tg-box').classList.toggle('hide',!afterReg);
+  sub('courses');renderU();
+  if(g>0)msg("+"+g+" pts automatiques ajoutés (24h).");
+}
+function sub(n){['courses','packs','ref','dep','wd'].forEach(s=>document.getElementById('sub-'+s).classList.toggle('hide',s!==n))}
+function out(){
+  cur=null;afterReg=false;
+  document.getElementById('pin-box').classList.add('hide');
+  document.getElementById('user').classList.add('hide');
+  document.getElementById('admin').classList.add('hide');
+  document.getElementById('auth').classList.remove('hide');
+}
+function copyCode(){
+  const u=eu(cur);if(!u)return;
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u.code).catch(()=>{});
+  msg("Ton code parrain : "+u.code);
+}
+function buy(t,pr,m){
+  applyAutoPts(cur);
+  const u=eu(cur);
+  if(u.courses.some(c=>c.title===t))return msg("Pack déjà débloqué.");
+  if(u.bal<pr)return msg("Solde points insuffisant.");
+  u.bal-=pr;u.courses.push({title:t,price:pr,mult:m,daily:Math.round(400*(m||1)),date:today()});
+  if(!u.lastAutoPts)u.lastAutoPts=Date.now();
+  let spP=u.referredBy;
+  for(let l=1;l<=3;l++){if(!spP||!db.users[spP])break;const sp=eu(spP),b=Math.round(pr*R[l]);sp.bal+=b;sp.refBonus+=b;sp.refHistory.push({amount:b,level:l,ratePercent:Math.round(R[l]*100),fromUser:cur,courseTitle:t});spP=sp.referredBy}
+  save();renderU();msg("Pack débloqué : "+t);
+}
+function sendDep(){
+  const a=parseInt(document.getElementById('da').value),r=document.getElementById('dr').value.trim();
+  if(!a||a<=0||!r)return msg("Montant en points et référence requis.");
+  db.requests.push({id:Date.now(),type:'DEPOT',user:cur,op:document.getElementById('dop').value,amt:a,unit:'pts',ref:r,status:'ATTENTE'});
+  save();msg("Demande envoyée.");
+}
+function saveWd(){
+  const u=eu(cur),op=document.getElementById('wop').value,n=document.getElementById('wn').value.trim(),a=document.getElementById('wa').value.trim();
+  if(!n||a.length!==9)return msg("Enregistrement obligatoire : nom complet et numéro à 9 chiffres requis.");
+  u.wdInfo={op,name:n,acc:a};save();renderWd(u);msg("Informations de retrait enregistrées.");
+}
+function prevWd(){const a=parseInt(document.getElementById('wamt').value)||0,f=Math.round(a*.25);document.getElementById('wprev').textContent="Frais (25%) : "+f+" pts • Net : "+(a-f)+" pts"}
+function sendWd(){
+  const u=eu(cur),a=parseInt(document.getElementById('wamt').value);
+  if(!hasWd(u))return msg("Enregistrez d'abord vos informations de retrait.");
+  if(!u.courses.length)return msg("1 pack requis pour retirer.");
+  if(!a||a<MIN_PTS||a>u.bal)return msg("Montant invalide (min. "+MIN_PTS+" pts, solde : "+u.bal+" pts).");
+  const id=Date.now(),f=Math.round(a*.25),snap={op:u.wdInfo.op,name:u.wdInfo.name,acc:u.wdInfo.acc};
+  u.bal-=a;
+  u.ptsHistory.push({id,amount:a,net:a-f,date:today(),status:'EN ATTENTE',wdInfo:snap});
+  db.requests.push({id,type:'RETRAIT_POINTS',user:cur,op:snap.op,amt:a,unit:'pts',fee:f,net:a-f,wdInfo:snap,ref:snap.name+" ("+snap.acc+")",status:'ATTENTE'});
+  document.getElementById('wamt').value='';prevWd();save();renderU();
+  msg("Demande de retrait de "+a+" pts envoyée (EN ATTENTE).");
+}
+function renderWd(u){
+  const ok=hasWd(u),st=document.getElementById('wd-status');
+  if(ok){
+    document.getElementById('wop').value=u.wdInfo.op;
+    document.getElementById('wn').value=u.wdInfo.name;
+    document.getElementById('wa').value=u.wdInfo.acc;
+    st.innerHTML="Statut : <span class='tag ok'>ENREGISTRÉ</span> • "+u.wdInfo.op+" — "+u.wdInfo.name+" ("+u.wdInfo.acc+")";
+  }else{
+    st.innerHTML="Statut : <span class='tag no'>NON ENREGISTRÉ</span> • Obligatoire avant tout retrait.";
+  }
+  document.getElementById('wamt').disabled=!ok;
+  document.getElementById('btn-send-wd').disabled=!ok;
+}
+function lvls(r){
+  const l1=(db.users[r]?.refs||[]).filter(x=>db.users[x]),l2=[],l3=[];
+  l1.forEach(a=>(db.users[a]?.refs||[]).forEach(b=>{if(db.users[b]&&!l2.includes(b))l2.push(b)}));
+  l2.forEach(b=>(db.users[b]?.refs||[]).forEach(c=>{if(db.users[c]&&!l3.includes(c))l3.push(c)}));
+  return{l1,l2,l3};
+}
+function renderU(){
+  const u=eu(cur),l=lvls(cur),r=rate(u);
+  document.getElementById('up').textContent="+237 "+u.phone;
+  document.getElementById('ub').textContent=u.bal;
+  document.getElementById('ur').textContent=r;
+  document.getElementById('pk-rate').textContent=r;
+  document.getElementById('uc').textContent=u.code;
+  document.getElementById('uc2').textContent=u.code;
+  document.getElementById('l1').textContent=l.l1.length;
+  document.getElementById('l2').textContent=l.l2.length;
+  document.getElementById('l3').textContent=l.l3.length;
+  document.getElementById('rb').textContent=u.refBonus;
+  renderWd(u);
+  document.getElementById('mc').innerHTML=u.courses.length?u.courses.map(c=>"<div class='card'><strong>"+c.title+"</strong> • "+c.price+" pts • <strong>"+(c.daily||Math.round(400*(c.mult||1)))+" pts / 24h</strong>"+(c.date?"<div style='font-size:12px;color:#475569'>Choisi le : "+c.date+"</div>":"")+"</div>").join(''):"Aucun pack de formation choisi pour le moment.";
+  document.getElementById('fl1').innerHTML=l.l1.length?l.l1.map(p=>"<div class='it'>+237 "+p+" • "+((db.users[p]?.courses||[]).length)+" pack(s)</div>").join(''):"Aucun filleul direct.";
+  document.getElementById('rh').innerHTML=u.refHistory.length?u.refHistory.slice().reverse().map(x=>"<div class='it'><strong>+"+x.amount+" pts</strong> • Niv."+x.level+" ("+x.ratePercent+"%) • +237 "+x.fromUser+"</div>").join(''):"Aucun crédit de parrainage reçu.";
+  document.getElementById('ph').innerHTML=u.ptsHistory.length?u.ptsHistory.slice().reverse().map(x=>{const s=x.status||'APPROUVE',c=s==='APPROUVE'?'tag ok':(s==='REFUSE'?'tag no':'tag');return"<div class='it'><strong>-"+x.amount+" pts</strong> • "+x.date+" <span class='"+c+"'>"+s+"</span></div>"}).join(''):"Aucun retrait de points.";
+}
+function togPin(f){const b=document.getElementById('pin-box'),h=typeof f==='boolean'?!f:!b.classList.contains('hide');b.classList.toggle('hide',h);if(!h)document.getElementById('pin-in').value=''}
+function chkPin(){
+  if(document.getElementById('pin-in').value.trim()!==PIN)return msg("Code PIN incorrect.");
+  document.getElementById('pin-box').classList.add('hide');
+  document.getElementById('auth').classList.add('hide');
+  document.getElementById('user').classList.add('hide');
+  document.getElementById('admin').classList.remove('hide');
+  renderA();
+}
+function togFilt(){onlyP=!onlyP;document.getElementById('bf').textContent=onlyP?"Toutes":"En attente uniquement";renderA()}
+function renderA(){
+  const ps=Object.keys(db.users);
+  document.getElementById('ar').innerHTML=ps.length?ps.map(p=>{const u=eu(p),l=lvls(p);return"<div>+237 "+p+" (Code "+u.code+") • N1:"+l.l1.length+" N2:"+l.l2.length+" N3:"+l.l3.length+" • Bonus:"+u.refBonus+" pts</div>"}).join(''):"Aucun";
+  const list=db.requests.slice().reverse().filter(r=>!onlyP||r.status==='ATTENTE');
+  document.getElementById('aq').innerHTML=list.length?list.map(r=>{
+    const u=eu(r.user),info=r.wdInfo||(u&&u.wdInfo)||null,isWd=r.type==='RETRAIT_POINTS'||r.type==='RETRAIT';
+    const accTxt=info&&info.acc?"Compte enregistré : <strong>"+(info.op||r.op||"")+"</strong> • "+(info.name||"")+" • <strong>+237 "+info.acc+"</strong>":"Compte : "+(r.op||"")+" - "+(r.ref||"");
+    return "<div style='border:1px solid #cbd5e1;padding:8px;margin-bottom:8px'><div><strong>"+(r.type==='RETRAIT_POINTS'?'RETRAIT POINTS':r.type)+" "+r.amt+" pts</strong> (+237 "+r.user+" • "+r.status+")</div>"+(isWd?"<div class='wd-acc'>"+accTxt+(typeof r.net==='number'?"<div>Net : <strong>"+r.net+" pts</strong> (frais 25% : "+(r.fee||0)+" pts)</div>":"")+"</div>":"<div style='font-size:13px'>"+r.op+" - "+r.ref+"</div>")+(r.status==='ATTENTE'?"<div class='row'><button type='button' class='g' onclick='dec("+r.id+",true)'>Valider</button><button type='button' class='r' onclick='dec("+r.id+",false)'>Refuser</button></div>":"")+"</div>";
+  }).join(''):(onlyP?"Aucune demande en attente.":"Aucune");
+}
+function dec(id,ok){
+  const r=db.requests.find(x=>x.id===id);if(!r||r.status!=='ATTENTE')return;
+  const u=eu(r.user);if(!u)return;
+  const h=u.ptsHistory.find(x=>x.id===r.id);
+  if(ok){
+    if(r.type==='DEPOT')u.bal+=r.amt;
+    if(r.type==='RETRAIT_POINTS'&&h)h.status='APPROUVE';
+    r.status='APPROUVE';msg("Demande validée.");
+  }else{
+    if(r.type==='RETRAIT_POINTS'){u.bal+=r.amt;if(h)h.status='REFUSE'}
+    r.status='REFUSE';msg("Demande refusée.");
+  }
+  save();renderA();if(cur===r.user)renderU();
+}
+function resetDb(){db={users:{},requests:[]};save();renderA();msg("Données réinitialisées.")}
+</script>
+</body>
+</html>
